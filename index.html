@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="description" content="SysFix Triage: asistente local de diagnóstico de fallos en redes y sistemas con dictado por voz y playbooks 100% offline." />
+  <title>SysFix Triage — Diagnóstico de Sistemas</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>SysFix<span>Triage</span></h1>
+      </div>
+      <span class="badge">OFFLINE READY</span>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="triage" role="tab" aria-selected="true">Diagnosticar</button>
+      <button class="tab" data-tab="cases" role="tab" aria-selected="false">Historial</button>
+      <button class="tab" data-tab="playbook" role="tab" aria-selected="false">Playbooks</button>
+    </nav>
+
+    <main class="content">
+      <!-- DIAGNOSTICAR -->
+      <section id="tab-triage" class="panel active" role="tabpanel">
+        <div class="card">
+          <div class="section-head">
+            <h2>¿Qué fallo te han reportado?</h2>
+            <button id="voice-btn" type="button" class="btn btn-secondary">Dictar</button>
+          </div>
+          <form id="triage-form" class="stack">
+            <div class="row-2">
+              <select id="env-select" aria-label="Entorno">
+                <option value="linux">Linux / Ubuntu</option>
+                <option value="windows">Windows Server / 11</option>
+                <option value="network">Red / MikroTik / DNS</option>
+                <option value="storage">Almacenamiento / RAID / LVM</option>
+                <option value="containers">Docker / Proxmox / VM</option>
+              </select>
+              <input id="client-input" type="text" placeholder="Equipo o usuario (opcional)" />
+            </div>
+            <textarea id="symptom-input" rows="4" placeholder="Ej. No tiene internet por cable, pero el Wi-Fi sí va; o SSH da Connection refused..." required></textarea>
+            <div class="actions-row">
+              <button type="submit" class="btn btn-primary">Generar plan de diagnóstico</button>
+              <button id="save-case-btn" type="button" class="btn btn-secondary">Guardar caso</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="triage-output" class="card output-card"></div>
+      </section>
+
+      <!-- HISTORIAL -->
+      <section id="tab-cases" class="panel" role="tabpanel">
+        <div class="card">
+          <div class="section-head">
+            <h2>Casos guardados</h2>
+            <button id="clear-cases-btn" type="button" class="btn-text">Borrar todo</button>
+          </div>
+          <ul id="cases-list" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- PLAYBOOKS -->
+      <section id="tab-playbook" class="panel" role="tabpanel">
+        <div class="card">
+          <h2>Comandos base por área</h2>
+          <input id="playbook-filter" type="search" placeholder="Filtrar (SSH, DNS, LVM, DHCP, Docker, Windows...)" />
+          <ul id="playbook-list" class="list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

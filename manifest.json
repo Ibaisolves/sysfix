@@ -1,0 +1,10 @@
+{
+  "name": "SysFix Triage — Diagnóstico de Sistemas",
+  "short_name": "SysFix",
+  "description": "Asistente local de diagnóstico de fallos en redes y sistemas con dictado y playbooks.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "orientation": "portrait"
+}
