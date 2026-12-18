@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f14" />
-  <meta name="description" content="SysFix Triage: asistente local de diagnóstico de fallos en redes y sistemas con dictado por voz y playbooks 100% offline." />
-  <title>SysFix Triage — Diagnóstico de Sistemas</title>
+  <meta name="theme-color" content="#0d0d0f" />
+  <meta name="description" content="SysFix Triage v2.1: problemas habituales de redes, sistemas y aplicaciones con un toque, dictado por voz, historial y playbooks 100% offline." />
+  <title>SysFix Triage v2.1 — Diagnóstico de Sistemas y Apps</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,18 +17,34 @@
         <span class="brand-dot"></span>
         <h1>SysFix<span>Triage</span></h1>
       </div>
-      <span class="badge">OFFLINE READY</span>
+      <span class="badge">v2.1 · OFFLINE</span>
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="triage" role="tab" aria-selected="true">Diagnosticar</button>
+      <button class="tab active" data-tab="common" role="tab" aria-selected="true">Habituales</button>
+      <button class="tab" data-tab="triage" role="tab" aria-selected="false">Diagnosticar</button>
       <button class="tab" data-tab="cases" role="tab" aria-selected="false">Historial</button>
       <button class="tab" data-tab="playbook" role="tab" aria-selected="false">Playbooks</button>
     </nav>
 
     <main class="content">
+      <!-- PROBLEMAS HABITUALES (INICIO) -->
+      <section id="tab-common" class="panel active" role="tabpanel">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Problemas más habituales</h2>
+              <p class="muted">Toca un fallo para abrir su plan, preguntas y comandos al instante.</p>
+            </div>
+            <input id="common-search" type="search" class="compact-search" placeholder="Filtrar..." />
+          </div>
+          <div id="common-grid" class="common-grid"></div>
+        </div>
+        <div id="common-output" class="card output-card"></div>
+      </section>
+
       <!-- DIAGNOSTICAR -->
-      <section id="tab-triage" class="panel active" role="tabpanel">
+      <section id="tab-triage" class="panel" role="tabpanel">
         <div class="card">
           <div class="section-head">
             <h2>¿Qué fallo te han reportado?</h2>
@@ -41,10 +58,11 @@
                 <option value="network">Red / MikroTik / DNS</option>
                 <option value="storage">Almacenamiento / RAID / LVM</option>
                 <option value="containers">Docker / Proxmox / VM</option>
+                <option value="apps">Aplicaciones / Software</option>
               </select>
-              <input id="client-input" type="text" placeholder="Equipo o usuario (opcional)" />
+              <input id="client-input" type="text" placeholder="Equipo - usuario (ej. Router-K2)" />
             </div>
-            <textarea id="symptom-input" rows="4" placeholder="Ej. No tiene internet por cable, pero el Wi-Fi sí va; o SSH da Connection refused..." required></textarea>
+            <textarea id="symptom-input" rows="4" placeholder="Describe o dicta el fallo que te han reportado..." required></textarea>
             <div class="actions-row">
               <button type="submit" class="btn btn-primary">Generar plan de diagnóstico</button>
               <button id="save-case-btn" type="button" class="btn btn-secondary">Guardar caso</button>
@@ -60,7 +78,15 @@
         <div class="card">
           <div class="section-head">
             <h2>Casos guardados</h2>
-            <button id="clear-cases-btn" type="button" class="btn-text">Borrar todo</button>
+            <div class="actions-row">
+              <input id="cases-search" type="search" class="compact-search" placeholder="Buscar caso..." />
+              <button id="export-cases-btn" type="button" class="btn btn-secondary btn-sm">Exportar JSON</button>
+              <label class="btn btn-secondary btn-sm file-btn">
+                Importar
+                <input id="import-cases-input" type="file" accept="application/json" hidden />
+              </label>
+              <button id="clear-cases-btn" type="button" class="btn-text">Borrar todo</button>
+            </div>
           </div>
           <ul id="cases-list" class="list"></ul>
         </div>
@@ -70,13 +96,14 @@
       <section id="tab-playbook" class="panel" role="tabpanel">
         <div class="card">
           <h2>Comandos base por área</h2>
-          <input id="playbook-filter" type="search" placeholder="Filtrar (SSH, DNS, LVM, DHCP, Docker, Windows...)" />
+          <input id="playbook-filter" type="search" placeholder="Filtrar (SSH, DNS, MikroTik, LVM, DHCP, Docker, Windows, Apps...)" />
           <ul id="playbook-list" class="list"></ul>
         </div>
       </section>
     </main>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>
